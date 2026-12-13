@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from uvm18.encoder import encode_program
 from uvm18.parser import parse_source
 
 
@@ -33,14 +34,21 @@ def main() -> int:
     try:
         source = Path(arguments.input).read_text(encoding="utf-8")
         instructions = parse_source(source)
+        machine_code = encode_program(instructions)
+        output_path = Path(arguments.output)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_bytes(machine_code)
     except (OSError, ValueError) as error:
         print(f"Assembler error: {error}")
         return 1
     print(format_intermediate(instructions))
+    print(f"Assembled commands: {len(instructions)}")
+    print(f"Binary size: {len(machine_code)} bytes")
     if arguments.test:
-        print("Intermediate representation is valid.")
-    else:
-        print("Stage 1 complete. Binary output is implemented in stage 2.")
+        formatted = ", ".join(
+            f"0x{byte:02X}" for byte in machine_code
+        )
+        print("Machine code: " + formatted)
     return 0
 
 

@@ -1,0 +1,5 @@
+# Reference field values from variant 18
+LOAD_CONST,2,499
+READ,6,138,5
+WRITE,0,170
+NEG,2,7

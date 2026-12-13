@@ -11,3 +11,15 @@
 Команды упаковываются в little-endian последовательность байтов. Команда `LOAD_CONST` занимает 4 байта, `READ` — 3, `WRITE` — 4, `NEG` — 2. Ассемблер сохраняет результат в файл `--output`, выводит количество команд и размер файла.
 
 Проверка эталонных байтов: `python -m uvm18.assembler -i examples/specification.csv -o build/spec.bin --test`.
+
+## Этап 3. Интерпретатор и операции с памятью
+
+Интерпретатор загружает байты программы в общую адресуемую память, декодирует команды по PC и использует восемь регистров. Память команд и данных общая; регистры являются отдельным регистровым файлом. Реализованы `LOAD_CONST`, `READ` и `WRITE`. Дамп диапазона памяти сохраняется в CSV.
+
+Пример копирования массива: `examples/copy_array.csv`. Сборка и запуск:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m uvm18.assembler -i examples/copy_array.csv -o build/copy.bin
+python -m uvm18.interpreter -i build/copy.bin -d build/copy-memory.csv --start 512 --end 522
+```

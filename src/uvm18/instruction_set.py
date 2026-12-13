@@ -4,6 +4,10 @@ from dataclasses import dataclass
 
 ZERO = 0
 MIN_OPERAND = 0
+OPCODE_LOAD_CONST = 30
+OPCODE_READ = 22
+OPCODE_WRITE = 17
+OPCODE_NEG = 13
 
 
 @dataclass(frozen=True)
@@ -27,11 +31,11 @@ class InstructionSpec:
 
 INSTRUCTIONS = {
     "LOAD_CONST": InstructionSpec(
-        "LOAD_CONST", 30, 4,
+        "LOAD_CONST", OPCODE_LOAD_CONST, 4,
         (FieldSpec("B", 5, 3), FieldSpec("C", 8, 21)),
     ),
     "READ": InstructionSpec(
-        "READ", 22, 3,
+        "READ", OPCODE_READ, 3,
         (
             FieldSpec("B", 5, 3),
             FieldSpec("C", 8, 8),
@@ -39,11 +43,11 @@ INSTRUCTIONS = {
         ),
     ),
     "WRITE": InstructionSpec(
-        "WRITE", 17, 4,
+        "WRITE", OPCODE_WRITE, 4,
         (FieldSpec("B", 5, 3), FieldSpec("C", 8, 23)),
     ),
     "NEG": InstructionSpec(
-        "NEG", 13, 2,
+        "NEG", OPCODE_NEG, 2,
         (FieldSpec("B", 5, 3), FieldSpec("C", 8, 3)),
     ),
 }

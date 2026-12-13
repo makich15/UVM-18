@@ -4,7 +4,13 @@ import argparse
 import csv
 from pathlib import Path
 
-from uvm18.instruction_set import OPCODES
+from uvm18.instruction_set import (
+    OPCODE_LOAD_CONST,
+    OPCODE_NEG,
+    OPCODE_READ,
+    OPCODE_WRITE,
+    OPCODES,
+)
 
 MEMORY_DEFAULT = 0
 REGISTER_COUNT = 8
@@ -48,16 +54,16 @@ class VirtualMachine:
     def execute_basic(self, instruction: dict[str, int]) -> None:
         """Execute LOAD_CONST, READ or WRITE."""
         opcode = instruction["A"]
-        if opcode == 30:
+        if opcode == OPCODE_LOAD_CONST:
             self.registers[instruction["B"]] = instruction["C"]
-        elif opcode == 22:
+        elif opcode == OPCODE_READ:
             address = self.registers[instruction["B"]] + instruction["C"]
             self.registers[instruction["D"]] = self.memory.get(
                 address, MEMORY_DEFAULT
             )
-        elif opcode == 17:
+        elif opcode == OPCODE_WRITE:
             self.memory[instruction["C"]] = self.registers[instruction["B"]]
-        elif opcode == 13:
+        elif opcode == OPCODE_NEG:
             self.registers[instruction["B"]] = -self.registers[instruction["C"]]
         else:
             raise ValueError(f"Unsupported opcode: {opcode}")

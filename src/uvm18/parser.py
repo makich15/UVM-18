@@ -3,7 +3,7 @@
 import csv
 from io import StringIO
 
-from uvm18.instruction_set import INSTRUCTIONS
+from uvm18.instruction_set import INSTRUCTIONS, MIN_OPERAND
 
 
 def parse_integer(value: str, field: str, line_number: int, width: int) -> int:
@@ -15,7 +15,7 @@ def parse_integer(value: str, field: str, line_number: int, width: int) -> int:
             f"Line {line_number}: {field} must be an integer: {value!r}"
         ) from error
     maximum = (1 << width) - 1
-    if number < 0 or number > maximum:
+    if number < MIN_OPERAND or number > maximum:
         raise ValueError(
             f"Line {line_number}: {field} must be in range 0..{maximum}"
         )

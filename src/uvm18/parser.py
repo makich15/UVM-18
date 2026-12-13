@@ -28,7 +28,8 @@ def parse_row(row: list[str], line_number: int) -> dict[str, int | str]:
         raise ValueError(f"Line {line_number}: empty instruction")
     mnemonic = row[0].strip().upper()
     if mnemonic not in INSTRUCTIONS:
-        raise ValueError(f"Line {line_number}: unknown instruction {mnemonic!r}")
+        message = f"Line {line_number}: unknown instruction {mnemonic!r}"
+        raise ValueError(message)
     spec = INSTRUCTIONS[mnemonic]
     if len(row) != len(spec.fields) + 1:
         expected = len(spec.fields)

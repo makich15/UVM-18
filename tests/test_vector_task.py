@@ -38,7 +38,8 @@ class VectorTaskTests(unittest.TestCase):
 
     def test_main_task_vector(self) -> None:
         """Negate ten values and write the result into a new vector."""
-        self.check_vector("vector_task.csv", [9, 1, 0, 2, 5, 11, 42, 99, 255, 1024])
+        expected = [9, 1, 0, 2, 5, 11, 42, 99, 255, 1024]
+        self.check_vector("vector_task.csv", expected)
 
     def test_three_demonstration_programs(self) -> None:
         """Run three programs using different input data."""
@@ -60,7 +61,8 @@ class VectorTaskTests(unittest.TestCase):
             with target.open(encoding="utf-8", newline="") as source:
                 rows = list(csv.DictReader(source))
         values = [int(row["value"]) for row in rows]
-        self.assertEqual(values, [-9, -1, 0, -2, -5, -11, -42, -99, -255, -1024])
+        expected = [-9, -1, 0, -2, -5, -11, -42, -99, -255, -1024]
+        self.assertEqual(values, expected)
 
 
 if __name__ == "__main__":

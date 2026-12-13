@@ -11,7 +11,9 @@ REGISTER_COUNT = 8
 MIN_ADDRESS = 0
 
 
-def decode_instruction(memory: dict[int, int], pc: int) -> tuple[dict[str, int], int]:
+def decode_instruction(
+    memory: dict[int, int], pc: int
+) -> tuple[dict[str, int], int]:
     """Decode one instruction from unified byte-addressable memory."""
     first_byte = memory.get(pc)
     if first_byte is None:
@@ -61,7 +63,7 @@ class VirtualMachine:
             raise ValueError(f"Unsupported opcode: {opcode}")
 
     def run(self) -> int:
-        """Execute all instructions and return the number of executed commands."""
+        """Execute instructions and return the number of commands run."""
         while self.pc < self.program_size:
             instruction, size = decode_instruction(self.memory, self.pc)
             self.execute_basic(instruction)
@@ -79,16 +81,27 @@ class VirtualMachine:
             writer = csv.writer(output)
             writer.writerow(["address", "value"])
             for address in range(start, end + 1):
-                writer.writerow([address, self.memory.get(address, MEMORY_DEFAULT)])
+                value = self.memory.get(address, MEMORY_DEFAULT)
+                writer.writerow([address, value])
 
 
 def build_argument_parser() -> argparse.ArgumentParser:
     """Create the interpreter command-line argument parser."""
-    parser = argparse.ArgumentParser(description="Interpreter for UVM variant 18")
-    parser.add_argument("--input", "-i", required=True, help="Machine code file")
-    parser.add_argument("--dump", "-d", required=True, help="CSV memory dump path")
-    parser.add_argument("--start", type=int, required=True, help="First dump address")
-    parser.add_argument("--end", type=int, required=True, help="Last dump address")
+    parser = argparse.ArgumentParser(
+        description="Interpreter for UVM variant 18"
+    )
+    parser.add_argument(
+        "--input", "-i", required=True, help="Machine code file"
+    )
+    parser.add_argument(
+        "--dump", "-d", required=True, help="CSV memory dump path"
+    )
+    parser.add_argument(
+        "--start", type=int, required=True, help="First dump address"
+    )
+    parser.add_argument(
+        "--end", type=int, required=True, help="Last dump address"
+    )
     return parser
 
 

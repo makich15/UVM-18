@@ -12,8 +12,12 @@ def build_argument_parser() -> argparse.ArgumentParser:
     """Create the assembler command-line argument parser."""
     parser = argparse.ArgumentParser(description="Assembler for UVM variant 18")
     parser.add_argument("--input", "-i", required=True, help="CSV source file")
-    parser.add_argument("--output", "-o", required=True, help="Binary output file")
-    parser.add_argument("--test", action="store_true", help="Print IR and bytes")
+    parser.add_argument(
+        "--output", "-o", required=True, help="Binary output file"
+    )
+    parser.add_argument(
+        "--test", action="store_true", help="Print IR and bytes"
+    )
     return parser
 
 
@@ -39,7 +43,8 @@ def main() -> int:
     print(f"Assembled commands: {len(instructions)}")
     print(f"Binary size: {len(machine_code)} bytes")
     if arguments.test:
-        print("Machine code: " + ", ".join(f"0x{byte:02X}" for byte in machine_code))
+        formatted = ", ".join(f"0x{byte:02X}" for byte in machine_code)
+        print("Machine code: " + formatted)
     return 0
 
 

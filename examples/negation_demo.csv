@@ -1,0 +1,4 @@
+# Load 25, calculate -25 and save it at address 700
+LOAD_CONST,0,25
+NEG,1,0
+WRITE,1,700

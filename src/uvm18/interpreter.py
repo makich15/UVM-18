@@ -6,6 +6,7 @@ from pathlib import Path
 
 from uvm18.instruction_set import (
     OPCODE_LOAD_CONST,
+    OPCODE_NEG,
     OPCODE_READ,
     OPCODE_WRITE,
     OPCODES,
@@ -51,7 +52,7 @@ class VirtualMachine:
         self.executed = MIN_ADDRESS
 
     def execute_basic(self, instruction: dict[str, int]) -> None:
-        """Execute LOAD_CONST, READ or WRITE."""
+        """Execute the basic and unary arithmetic instructions."""
         opcode = instruction["A"]
         if opcode == OPCODE_LOAD_CONST:
             self.registers[instruction["B"]] = instruction["C"]
@@ -62,8 +63,10 @@ class VirtualMachine:
             )
         elif opcode == OPCODE_WRITE:
             self.memory[instruction["C"]] = self.registers[instruction["B"]]
+        elif opcode == OPCODE_NEG:
+            self.registers[instruction["B"]] = -self.registers[instruction["C"]]
         else:
-            raise ValueError(f"Opcode {opcode} is not available in stage 3")
+            raise ValueError(f"Unsupported opcode: {opcode}")
 
     def run(self) -> int:
         """Execute instructions and return the number of commands run."""

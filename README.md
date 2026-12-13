@@ -23,3 +23,13 @@ $env:PYTHONPATH = "src"
 python -m uvm18.assembler -i examples/copy_array.csv -o build/copy.bin
 python -m uvm18.interpreter -i build/copy.bin -d build/copy-memory.csv --start 512 --end 522
 ```
+
+## Этап 4. Арифметико-логическое устройство
+
+Добавлена команда `NEG,B,C`: регистр `B` получает противоположное значение регистра `C`. Команда занимает 2 байта. Проверочный пример находится в `examples/negation_demo.csv`.
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m uvm18.assembler -i examples/negation_demo.csv -o build/neg.bin
+python -m uvm18.interpreter -i build/neg.bin -d build/neg-memory.csv --start 700 --end 700
+```

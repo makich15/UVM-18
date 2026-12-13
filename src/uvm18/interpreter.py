@@ -55,8 +55,10 @@ class VirtualMachine:
             )
         elif opcode == 17:
             self.memory[instruction["C"]] = self.registers[instruction["B"]]
+        elif opcode == 13:
+            self.registers[instruction["B"]] = -self.registers[instruction["C"]]
         else:
-            raise ValueError(f"Opcode {opcode} is not available in stage 3")
+            raise ValueError(f"Unsupported opcode: {opcode}")
 
     def run(self) -> int:
         """Execute all instructions and return the number of executed commands."""

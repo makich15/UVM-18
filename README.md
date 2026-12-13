@@ -94,8 +94,12 @@ PYTHONPATH=src python3 -m uvm18.interpreter -i build/vector.bin -d build/vector-
 
 ```sh
 git remote add origin https://github.com/ВАШ_ЛОГИН/ИМЯ_РЕПОЗИТОРИЯ.git
-git push -u origin main
-git push origin --tags
+git push origin stage-1:main
+git push origin stage-2:main
+git push origin stage-3:main
+git push origin stage-4:main
+git push origin stage-5:main
+git push origin stage-1 stage-2 stage-3 stage-4 stage-5
 ```
 
-Для просмотра состояния проекта на конкретном этапе используйте `git checkout stage-1` (или другой тег). Вернуться к последней версии: `git checkout main`.
+Команды отправляют каждый следующий этап в ветку `main` по порядку. Для просмотра состояния проекта на конкретном этапе используйте `git checkout stage-1` (или другой тег). Вернуться к последней версии: `git checkout main`.
